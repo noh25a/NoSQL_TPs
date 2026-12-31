@@ -1,0 +1,56 @@
+{
+  "docs": [
+    {
+      "_id": "P1",
+      "liens": [
+        {
+          "cible": 2,
+          "poids": 0.5
+        },
+        {
+          "cible": 3,
+          "poids": 0.5
+        }
+      ]
+    },
+    {
+      "_id": "P2",
+      "liens": [
+        {
+          "cible": 1,
+          "poids": 0.25
+        },
+        {
+          "cible": 3,
+          "poids": 0.25
+        },
+        {
+          "cible": 4,
+          "poids": 0.5
+        }
+      ]
+    },
+    {
+      "_id": "P3",
+      "liens": [
+        {
+          "cible": 4,
+          "poids": 1
+        }
+      ]
+    },
+    {
+      "_id": "P4",
+      "liens": [
+        {
+          "cible": 1,
+          "poids": 0.5
+        },
+        {
+          "cible": 2,
+          "poids": 0.5
+        }
+      ]
+    }
+  ]
+}

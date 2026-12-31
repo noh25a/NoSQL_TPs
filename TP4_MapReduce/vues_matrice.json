@@ -1,0 +1,12 @@
+{
+  "views": {
+    "norme2": {
+      "map": "function (doc) { doc.liens.forEach(function (l) { emit(doc._id, l.poids * l.poids); }); }",
+      "reduce": "_sum"
+    },
+    "produit": {
+      "map": "function (doc) { var W = [0.1, 0.2, 0.3, 0.4]; doc.liens.forEach(function (l) { emit(doc._id, l.poids * W[l.cible - 1]); }); }",
+      "reduce": "_sum"
+    }
+  }
+}

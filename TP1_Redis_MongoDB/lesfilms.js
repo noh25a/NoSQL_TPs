@@ -1,0 +1,24 @@
+// Usage : mongosh lesfilms lesfilms.js   (partie 3 du TP1)
+const f = db.films, p = (n, v) => print("Q" + n, typeof v === "object" ? EJSON.stringify(v) : v);
+const af = { genre: "Action", country: "FR" };
+p(1, f.countDocuments());
+p(2, f.findOne({}, { summary: 0 }));
+p(3, f.find({ genre: "Action" }, { _id: 0, title: 1 }).limit(5).toArray());
+p(4, f.countDocuments({ genre: "Action" }));
+p(5, f.find(af, { title: 1 }).toArray());
+p(6, f.find({ ...af, year: 1963 }, { title: 1 }).toArray());
+p(7, f.find(af, { grades: 0 }).toArray().map(d => Object.keys(d)));
+p(8, f.find(af, { _id: 0 }).toArray().map(d => Object.keys(d)));
+p(9, f.find(af, { _id: 0, title: 1, grades: 1 }).toArray());
+p(10, f.find({ ...af, "grades.note": { $gt: 10 } }, { _id: 0, title: 1, "grades.note": 1 }).toArray());
+p(11, f.find({ ...af, "grades.note": { $not: { $lte: 10 } } }, { _id: 0, title: 1, "grades.note": 1 }).toArray());
+p("11 (seuil 40)", f.find({ ...af, "grades.note": { $not: { $lte: 40 } } }, { _id: 0, title: 1 }).toArray());
+p(12, f.distinct("genre"));
+p(13, f.distinct("grades.grade"));
+const ids = ["artist:4", "artist:18", "artist:11"];
+p("14 (acteurs)", f.countDocuments({ "actors._id": { $in: ids } }));
+p("14 (réalisateurs)", f.find({ "director._id": { $in: ids } }, { _id: 0, title: 1, "director._id": 1, "director.last_name": 1 }).toArray());
+p(15, [f.countDocuments({ summary: { $exists: false } }), f.find({ summary: { $in: ["", null] } }, { _id: 0, title: 1 }).toArray()]);
+const dc = { actors: { $elemMatch: { first_name: "Leonardo", last_name: "DiCaprio" } } };
+p(16, f.find({ ...dc, year: 1997 }, { _id: 0, title: 1 }).toArray());
+p(17, f.find({ $or: [dc, { year: 1997 }] }, { _id: 0, title: 1, year: 1 }).toArray());

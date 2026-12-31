@@ -1,0 +1,12 @@
+{
+  "views": {
+    "par_annee": {
+      "map": "function (doc) { emit(doc.year, doc.title); }",
+      "reduce": "function (keys, values, rereduce) { return rereduce ? sum(values) : values.length; }"
+    },
+    "par_acteur": {
+      "map": "function (doc) { (doc.actors || []).forEach(function (a) { emit(a.first_name + ' ' + a.last_name, doc.title); }); }",
+      "reduce": "function (keys, values, rereduce) { return rereduce ? sum(values) : values.length; }"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+FLUSHALL
+SET demo "Bonjour"
+SET user:1234 "Samir"
+GET user:1234
+DEL user:1234
+DEL user:12345
+SET 1mars 0
+INCR 1mars
+INCR 1mars
+INCR 1mars
+DECR 1mars
+SET macle mavaleur
+TTL macle
+EXPIRE macle 120
+TTL macle
+DEL macle
+RPUSH mesCours "BDA"
+RPUSH mesCours "Services Web"
+GET mesCours
+LRANGE mesCours 0 -1
+LRANGE mesCours 0 0
+LRANGE mesCours 1 1
+LPOP mesCours
+LRANGE mesCours 0 -1
+RPUSH mesCours "Services Web"
+SADD utilisateurs "Augustin"
+SADD utilisateurs "Ines"
+SADD utilisateurs "Samir"
+SADD utilisateurs "Marc"
+SADD utilisateurs "Marc"
+SMEMBERS utilisateurs
+SREM utilisateurs "Marc"
+SREM utilisateurs "Marc"
+SADD autresUtilisateurs "Antoine" "Philippe"
+SUNION utilisateurs autresUtilisateurs
+ZADD score4 19 "Augustin"
+ZADD score4 18 "Ines"
+ZADD score4 10 "Samir"
+ZADD score4 8 "Philippe"
+ZRANGE score4 0 -1
+ZRANGE score4 0 1
+ZREVRANGE score4 0 -1
+ZRANK score4 "Augustin"
+HSET user:11 username "youssef"
+HSET user:11 age 31
+HSET user:11 email "samir@polytech.fr"
+HGETALL user:11
+HMSET user:4 username "Augustin" age 5 email "augustin@gmail.fr"
+HINCRBY user:4 age 4
+HGET user:4 age
+HVALS user:4
+KEYS *
+SELECT 1
+KEYS *
+SELECT 0
